@@ -154,20 +154,20 @@ const projects: Project[] = [
         urlLabel: 'Visiter le site',
       },
       {
-        name: 'Alma Kinesio',
-        discipline: 'Identité & site trilingue',
+        name: 'Va’a, la pirogue polynésienne',
+        discipline: 'Exposition virtuelle · Création & réalisation technique · 2006',
         description:
-          'Un site apaisant en français, espagnol et anglais, structuré autour de la pratique, des motifs de consultation et du parcours de la praticienne.',
+          'L’exposition du Musée de Tahiti et des Îles prolongée en ligne, sur le site du musée du quai Branly. On y entre par les objets : cinq rubriques, des fenêtres qui s’ouvrent une à une, des cartes à explorer et une musique pour chaque rubrique. Né à l’époque de Flash, le module avait disparu du web. Il a été reconstitué en 2026. À visiter sur ordinateur, avec le son. Conception et textes : Tara Hiquily, Muriel Glaunec et Hiriata Millaud.',
         images: [
-          '/projects/25-alma-home.png',
-          '/projects/25-alma-mobile.png',
-          '/projects/25-alma-approach.png',
-          '/projects/25-alma-services.png',
+          '/projects/34-vaa-module-accueil.jpg',
+          '/projects/34-vaa-module-fenetres.jpg',
+          '/projects/34-vaa-module-entree.jpg',
+          '/projects/34-vaa-module-pirogues.jpg',
         ],
-        url: 'https://almakinesio.com/',
-        urlLabel: 'Visiter le site',
-        secondaryUrl: 'https://calendly.com/laetitia-almakinesio/30min',
-        secondaryLabel: 'Prendre rendez-vous',
+        url: 'https://cecilekoessler.github.io/vaa-pirogue/module/',
+        urlLabel: 'Visiter le module',
+        secondaryUrl: '/flipbooks/vaa/index.html',
+        secondaryLabel: 'Feuilleter le dossier pédagogique',
       },
       {
         name: 'Seto Yacht Charter',
@@ -186,20 +186,20 @@ const projects: Project[] = [
         secondaryLabel: 'Voir le site actuel',
       },
       {
-        name: 'Va’a, la pirogue polynésienne',
-        discipline: 'Exposition virtuelle · Création & réalisation technique · 2006',
+        name: 'Alma Kinesio',
+        discipline: 'Identité & site trilingue',
         description:
-          'L’exposition du Musée de Tahiti et des Îles prolongée en ligne, sur le site du musée du quai Branly. On y entre par les objets : cinq rubriques, des fenêtres qui s’ouvrent une à une, des cartes à explorer et une musique pour chaque rubrique. Né à l’époque de Flash, le module avait disparu du web. Je l’ai reconstitué en 2026. À visiter sur ordinateur, avec le son. Conception et textes : Tara Hiquily, Muriel Glaunec et Hiriata Millaud.',
+          'Un site apaisant en français, espagnol et anglais, structuré autour de la pratique, des motifs de consultation et du parcours de la praticienne.',
         images: [
-          '/projects/34-vaa-module-accueil.jpg',
-          '/projects/34-vaa-module-fenetres.jpg',
-          '/projects/34-vaa-module-entree.jpg',
-          '/projects/34-vaa-module-pirogues.jpg',
+          '/projects/25-alma-home.png',
+          '/projects/25-alma-mobile.png',
+          '/projects/25-alma-approach.png',
+          '/projects/25-alma-services.png',
         ],
-        url: 'https://cecilekoessler.github.io/vaa-pirogue/module/',
-        urlLabel: 'Visiter le module',
-        secondaryUrl: '/flipbooks/vaa/index.html',
-        secondaryLabel: 'Feuilleter le dossier pédagogique',
+        url: 'https://almakinesio.com/',
+        urlLabel: 'Visiter le site',
+        secondaryUrl: 'https://calendly.com/laetitia-almakinesio/30min',
+        secondaryLabel: 'Prendre rendez-vous',
       },
     ],
     tone: '#dcebe7',
@@ -386,9 +386,11 @@ const projects: Project[] = [
       'Concevoir des supports promotionnels adaptés à différents formats, avec un message immédiatement lisible et une identité propre à chaque annonceur.',
     response:
       'Une sélection de flyers, cartes de visite, encarts et catalogues présentés individuellement pour mieux apprécier leur composition, leur hiérarchie et leur adaptation au contexte de diffusion.',
-    previewImage: '/projects/05-cartes-visite-kinesiologie.png',
+    previewImage: '/projects/05-unsa-spsad-election-2026.webp',
     galleryFocus: true,
     images: [
+      '/projects/05-unsa-spsad-election-2026.webp',
+      '/projects/05-unsa-spsad-mode-emploi-vote.webp',
       '/projects/05-cartes-visite-kinesiologie.png',
       '/projects/05-flyer-kinesiologie-francais.png',
       '/projects/05-flyer-kinesiologie-espagnol.png',
@@ -1166,6 +1168,10 @@ function imageAlt(image: string, projectName: string) {
       'Identité de la Direction des Affaires Foncières déclinée sur logo, rapport, papeterie et plaque',
     '/projects/22-tahiti-reva-dreams-flyer.png':
       'Flyer Tahiti Reva Dreams pour les propriétaires et les locations de vacances',
+    '/projects/05-unsa-spsad-election-2026.webp':
+      'Flyer de campagne UNSA-SPSAD pour les élections professionnelles 2026 du secondaire privé',
+    '/projects/05-unsa-spsad-mode-emploi-vote.webp':
+      'Flyer UNSA-SPSAD expliquant en cinq étapes le vote électronique aux élections professionnelles 2026',
     '/projects/22-jcm-publicite.png': 'Publicité JCM Conseil en immobilier',
     '/projects/22-reva-immo-publicite.png': 'Publicité Reva Immo pour la gestion locative',
     '/projects/22-villa-pamatai-publicite.png': 'Publicité immobilière pour la Villa Pamatai',
@@ -1835,7 +1841,7 @@ function ProjectPanel({
                       href={website.url}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`${website.urlLabel} : ${website.name} (nouvel onglet)`}
+                      aria-label={`${website.urlLabel} : ${website.name} — aperçu ${index + 1} (nouvel onglet)`}
                     >
                       <img
                         src={image}

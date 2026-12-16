@@ -2052,7 +2052,9 @@ footer a:hover {
 .web-case-visuals a {
   display: block;
   height: 100%;
-  cursor: pointer;
+}
+.web-case-visuals a:focus-visible {
+  outline-offset: -4px;
 }
 .web-case-visuals img {
   width: 100%;
