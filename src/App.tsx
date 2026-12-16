@@ -62,6 +62,7 @@ type AnimationVisual = {
 
 type AnimationGroup = {
   client: string
+  mention?: string
   request?: string
   clips: AnimatedClip[]
   study?: {
@@ -492,8 +493,14 @@ const projects: Project[] = [
       {
         client: 'HydraFizz',
         request: 'Donner envie de découvrir la gamme FIZZ en quinze secondes : faire sentir la fraîcheur du produit et distinguer les saveurs dès les premiers plans.',
-        // Vidéo « hydrafizz-reel.mp4 » à ajouter dès réception du fichier
-        clips: [],
+        clips: [
+          {
+            slug: 'hydrafizz-reel',
+            title: 'À chacun son Fizz',
+            duration: '0:15',
+            format: 'portrait',
+          },
+        ],
         study: {
           number: '01',
           title: 'Complément alimentaire HydraFizz',
@@ -524,6 +531,7 @@ const projects: Project[] = [
       },
       {
         client: 'Mue',
+        mention: 'Campagne fictive',
         request: 'Présenter Mue en vingt secondes et parler de la ménopause sans détour ni ton médical. « Je change, pas mes envies » donne le cap : le corps change, mais ce que les femmes veulent et choisissent ne se résume pas à cette étape de leur vie.',
         clips: [
           {
@@ -1901,7 +1909,9 @@ function ProjectPanel({
         <div className="case-facts">
           <p>
             <small>Client</small>
-            {project.animationGroups?.map(({ client }) => client).join(' / ') || project.name}
+            {project.animationGroups
+              ?.map(({ client, mention }) => (mention ? `${client} (${mention.toLowerCase()})` : client))
+              .join(' / ') || project.name}
           </p>
           <p>
             <small>Support</small>
@@ -1955,7 +1965,7 @@ function ProjectPanel({
       {project.animationGroups && (
         <div className="bg-white px-5 pb-16 sm:px-10" data-no-fish>
           <div className="mx-auto grid max-w-[var(--max)] gap-12">
-            {project.animationGroups.map(({ client, request, clips, study }, index) => (
+            {project.animationGroups.map(({ client, mention, request, clips, study }, index) => (
               <section
                 key={client}
                 aria-labelledby={`animation-client-${index}`}
@@ -1965,6 +1975,7 @@ function ProjectPanel({
                   {study && (
                     <span className="text-sm font-semibold text-[var(--ocean)]">
                       Cas d’étude {study.number}
+                      {mention && ` · ${mention}`}
                     </span>
                   )}
                   <h3
@@ -1979,7 +1990,7 @@ function ProjectPanel({
                     <strong>Projet&nbsp;:</strong> {request}
                   </p>
                 )}
-                <div className={study && clips.length > 0 ? 'grid items-start gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]' : undefined}>
+                <div className={study ? 'grid items-start gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]' : undefined}>
                   <div className={clips.length > 1 ? 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : undefined}>
                     {clips.map((clip) => <AnimationCard key={clip.slug} clip={clip} />)}
                   </div>
