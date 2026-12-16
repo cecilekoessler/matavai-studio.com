@@ -544,6 +544,29 @@ const projects: Project[] = [
         study: {
           number: '02',
           title: 'Complément alimentaire pour femmes ménopausées',
+          visuals: [
+            {
+              slug: 'mue-storyboard',
+              title: 'Planche de campagne',
+              alt: 'Six visuels Mue en corail, prune et crème : un portrait « Je change. », deux tenues à motifs, « Pas mes envies. », la boîte et les mots partir, aimer, dire non, danser, recommencer.',
+              width: 1536,
+              height: 1024,
+            },
+            {
+              slug: 'mue-tenues',
+              title: 'Les tenues',
+              alt: 'Triptyque Mue : la même femme, mains dans les poches, en chemise corail, puis à damier, puis à pois.',
+              width: 1629,
+              height: 965,
+            },
+            {
+              slug: 'mue-slogan-boite',
+              title: 'Le slogan & la boîte',
+              alt: 'Triptyque Mue : le portrait « Je change. », les cinq mots de la campagne, puis la boîte avec le slogan complet et la mention « Campagne fictive ».',
+              width: 1629,
+              height: 965,
+            },
+          ],
         },
       },
     ],
