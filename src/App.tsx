@@ -136,7 +136,7 @@ const projects: Project[] = [
     request:
       'Créer des expériences numériques claires, sensibles et adaptées à l’identité comme aux usages de chaque activité.',
     response:
-      'Trois univers sur mesure, conçus pour être fluides sur ordinateur comme sur mobile, faciliter la découverte des services et conduire naturellement vers la prise de contact.',
+      'Trois univers sur mesure, conçus pour être fluides sur ordinateur comme sur mobile, faciliter la découverte des services et conduire naturellement vers la prise de contact. En archive, un module d’exposition de 2006, reconstitué en 2026.',
     previewImage: '/projects/site-web-preview.png',
     websiteCases: [
       {
@@ -184,6 +184,22 @@ const projects: Project[] = [
         urlLabel: 'Voir la reconstruction',
         secondaryUrl: 'https://www.seto-yacht-charter.jp/en/',
         secondaryLabel: 'Voir le site actuel',
+      },
+      {
+        name: 'Va’a, la pirogue polynésienne',
+        discipline: 'Exposition virtuelle · Création & réalisation technique · 2006',
+        description:
+          'L’exposition du Musée de Tahiti et des Îles prolongée en ligne, sur le site du musée du quai Branly. On y entre par les objets : cinq rubriques, des fenêtres qui s’ouvrent une à une, des cartes à explorer et une musique pour chaque rubrique. Né à l’époque de Flash, le module avait disparu du web. Je l’ai reconstitué en 2026. À visiter sur ordinateur, avec le son. Conception et textes : Tara Hiquily, Muriel Glaunec et Hiriata Millaud.',
+        images: [
+          '/projects/34-vaa-module-accueil.jpg',
+          '/projects/34-vaa-module-fenetres.jpg',
+          '/projects/34-vaa-module-entree.jpg',
+          '/projects/34-vaa-module-pirogues.jpg',
+        ],
+        url: 'https://cecilekoessler.github.io/vaa-pirogue/module/',
+        urlLabel: 'Visiter le module',
+        secondaryUrl: '/flipbooks/vaa/index.html',
+        secondaryLabel: 'Feuilleter le dossier pédagogique',
       },
     ],
     tone: '#dcebe7',
@@ -1815,12 +1831,19 @@ function ProjectPanel({
                     className={index === 0 ? 'is-desktop' : index === 1 ? 'is-mobile' : undefined}
                     key={image}
                   >
-                    <img
-                      src={image}
-                      alt={`${website.name}, aperçu ${index + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <a
+                      href={website.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${website.urlLabel} : ${website.name} (nouvel onglet)`}
+                    >
+                      <img
+                        src={image}
+                        alt={`${website.name}, aperçu ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
                   </figure>
                 ))}
               </div>

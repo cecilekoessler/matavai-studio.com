@@ -2049,6 +2049,11 @@ footer a:hover {
   width: min(100%, 360px);
   justify-self: center;
 }
+.web-case-visuals a {
+  display: block;
+  height: 100%;
+  cursor: pointer;
+}
 .web-case-visuals img {
   width: 100%;
   height: 100%;
