@@ -62,12 +62,12 @@ type AnimationVisual = {
 
 type AnimationGroup = {
   client: string
-  mention?: string
   request?: string
   clips: AnimatedClip[]
   study?: {
     number: string
     title: string
+    fictional?: boolean
     visuals?: AnimationVisual[]
   }
 }
@@ -531,7 +531,6 @@ const projects: Project[] = [
       },
       {
         client: 'Mue',
-        mention: 'Campagne fictive',
         request: 'Présenter Mue en vingt secondes et parler de la ménopause sans détour ni ton médical. « Je change, pas mes envies » donne le cap : le corps change, mais ce que les femmes veulent et choisissent ne se résume pas à cette étape de leur vie.',
         clips: [
           {
@@ -544,25 +543,26 @@ const projects: Project[] = [
         study: {
           number: '02',
           title: 'Complément alimentaire pour femmes ménopausées',
+          fictional: true,
           visuals: [
             {
               slug: 'mue-storyboard',
               title: 'Planche de campagne',
-              alt: 'Six visuels Mue en corail, prune et crème : un portrait « Je change. », deux tenues à motifs, « Pas mes envies. », la boîte et les mots partir, aimer, dire non, danser, recommencer.',
+              alt: 'Planche Mue en six cases : portraits, boîte du produit et accroche « Je change. Pas mes envies. »',
               width: 1536,
               height: 1024,
             },
             {
               slug: 'mue-tenues',
               title: 'Les tenues',
-              alt: 'Triptyque Mue : la même femme, mains dans les poches, en chemise corail, puis à damier, puis à pois.',
+              alt: 'Trois portraits de la même femme en chemise unie, à carreaux puis à pois.',
               width: 1629,
               height: 965,
             },
             {
               slug: 'mue-slogan-boite',
               title: 'Le slogan & la boîte',
-              alt: 'Triptyque Mue : le portrait « Je change. », les cinq mots de la campagne, puis la boîte avec le slogan complet et la mention « Campagne fictive ».',
+              alt: 'Triptyque Mue : un portrait, les mots « Partir. Aimer. Dire non. Danser. Recommencer. » et la boîte du produit.',
               width: 1629,
               height: 965,
             },
@@ -1181,6 +1181,20 @@ const featuredProjectIds = [
 const featuredProjects = featuredProjectIds
   .map((id) => projects.find((project) => project.id === id))
   .filter(Boolean) as Project[]
+// Adresse directe d'une réalisation : « Communications animées » -> /communications-animees
+const projectSlug = (project: Project) =>
+  project.name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+const directProjectIndex = () => {
+  if (typeof window === 'undefined') return null
+  const slug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()
+  const index = slug ? projects.findIndex((project) => projectSlug(project) === slug) : -1
+  return index < 0 ? null : index
+}
 const projectVisuals = (project: Project) =>
   Array.from(
     new Set([
@@ -1933,7 +1947,7 @@ function ProjectPanel({
           <p>
             <small>Client</small>
             {project.animationGroups
-              ?.map(({ client, mention }) => (mention ? `${client} (${mention.toLowerCase()})` : client))
+              ?.map(({ client, study }) => study?.fictional ? `${client} (campagne fictive)` : client)
               .join(' / ') || project.name}
           </p>
           <p>
@@ -1988,7 +2002,7 @@ function ProjectPanel({
       {project.animationGroups && (
         <div className="bg-white px-5 pb-16 sm:px-10" data-no-fish>
           <div className="mx-auto grid max-w-[var(--max)] gap-12">
-            {project.animationGroups.map(({ client, mention, request, clips, study }, index) => (
+            {project.animationGroups.map(({ client, request, clips, study }, index) => (
               <section
                 key={client}
                 aria-labelledby={`animation-client-${index}`}
@@ -1997,8 +2011,7 @@ function ProjectPanel({
                 <header className="grid gap-2">
                   {study && (
                     <span className="text-sm font-semibold text-[var(--ocean)]">
-                      Cas d’étude {study.number}
-                      {mention && ` · ${mention}`}
+                      Cas d’étude {study.number}{study.fictional && ' · Campagne fictive'}
                     </span>
                   )}
                   <h3
@@ -2570,11 +2583,11 @@ function Clocks() {
 
 export default function App() {
   const reducedMotion = useReducedMotion()
-  const [introOpen, setIntroOpen] = useState(true)
+  const [introOpen, setIntroOpen] = useState(() => directProjectIndex() === null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [visibleTheme, setVisibleTheme] = useState(0)
-  const [projectIndex, setProjectIndex] = useState<number | null>(null)
+  const [projectIndex, setProjectIndex] = useState<number | null>(directProjectIndex)
   const [projectType, setProjectType] = useState('')
   const [deadline, setDeadline] = useState('')
   const [legalOpen, setLegalOpen] = useState(false)
@@ -2644,6 +2657,16 @@ export default function App() {
       if (themeLoopTimer.current !== null) window.clearTimeout(themeLoopTimer.current)
     }
   }, [])
+
+  // Arrivée par un lien direct : l'adresse suit la réalisation affichée, puis revient à l'accueil
+  useEffect(() => {
+    if (window.location.pathname === '/') return
+    window.history.replaceState(
+      null,
+      '',
+      projectIndex === null ? `/${window.location.hash}` : `/${projectSlug(projects[projectIndex])}`,
+    )
+  }, [projectIndex])
 
   useEffect(() => {
     document.body.style.overflow =
