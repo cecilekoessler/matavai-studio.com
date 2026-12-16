@@ -151,3 +151,4 @@
 public/projects/34-vaa-module-*.jpg -filter -diff -merge -text
 public/projects/05-unsa-spsad-election-2026.webp -filter -diff -merge -text
 public/projects/05-unsa-spsad-mode-emploi-vote.webp -filter -diff -merge -text
+public/projects/communications-animees/* -filter -diff -merge -text

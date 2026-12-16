@@ -12,6 +12,7 @@ type Filter =
   | 'Audit de communication'
   | 'Signalétique & packaging'
   | 'Presse & relations médias'
+  | 'Communications animées'
 
 type WebsiteCase = {
   name: string
@@ -42,6 +43,34 @@ type ProjectDocument = {
   pages?: number
 }
 
+const animationDirectory = '/projects/communications-animees'
+
+type AnimatedClip = {
+  slug: string
+  title: string
+  duration: string
+  format?: 'landscape' | 'portrait'
+}
+
+type AnimationVisual = {
+  slug: string
+  title: string
+  alt: string
+  width: number
+  height: number
+}
+
+type AnimationGroup = {
+  client: string
+  request?: string
+  clips: AnimatedClip[]
+  study?: {
+    number: string
+    title: string
+    visuals?: AnimationVisual[]
+  }
+}
+
 type Project = {
   id: string
   name: string
@@ -68,6 +97,7 @@ type Project = {
   secondaryUrl?: string
   secondaryLabel?: string
   brandStory?: BrandStory
+  animationGroups?: AnimationGroup[]
   tone: string
 }
 
@@ -417,6 +447,99 @@ const projects: Project[] = [
       },
     ],
     tone: '#e7d7e0',
+  },
+  {
+    id: '35',
+    name: 'Communications animées',
+    discipline: 'Illustration en mouvement & vidéo promotionnelle',
+    filter: 'Communications animées',
+    deliverables: 'Boucles illustrées, vidéos & visuels de campagne',
+    previewImage: `${animationDirectory}/u-express-supermarche.webp`,
+    animationGroups: [
+      {
+        client: 'U Express Cécile',
+        request: 'Créer un format court que l’on reconnaît d’une campagne à l’autre, sans refaire toute l’animation pour chaque temps fort.',
+        clips: [
+          {
+            slug: 'u-express-manger-sainement',
+            title: 'Manger sainement',
+            duration: '0:06',
+          },
+          {
+            slug: 'u-express-fete-des-meres',
+            title: 'Fête des mères',
+            duration: '0:06',
+          },
+          {
+            slug: 'u-express-supermarche',
+            title: 'Au supermarché',
+            duration: '0:06',
+          },
+        ],
+      },
+      {
+        client: 'Isabelle Balland · Pilates & Gym Tahiti',
+        request: 'Faire comprendre en moins d’une minute à qui s’adresse chaque cours, du Pilates à la gym maman-bébé et au sit gym matahiapo.',
+        clips: [
+          {
+            slug: 'isabelle-balland-pilates-gym',
+            title: 'Pilates & Gym Tahiti',
+            duration: '0:50',
+            format: 'landscape',
+          },
+        ],
+      },
+      {
+        client: 'HydraFizz',
+        request: 'Donner envie de découvrir la gamme FIZZ en quinze secondes : faire sentir la fraîcheur du produit et distinguer les saveurs dès les premiers plans.',
+        // Vidéo « hydrafizz-reel.mp4 » à ajouter dès réception du fichier
+        clips: [],
+        study: {
+          number: '01',
+          title: 'Complément alimentaire HydraFizz',
+          visuals: [
+            {
+              slug: 'hydrafizz-storyboard',
+              title: 'Planche de campagne',
+              alt: 'Six visuels HydraFizz, du citron et de la fraise à la gamme de quatre tubes, avec les accroches « Ça pétille ! » et « À chacun son Fizz ».',
+              width: 1536,
+              height: 1024,
+            },
+            {
+              slug: 'hydrafizz-saveurs',
+              title: 'Les saveurs',
+              alt: 'Triptyque HydraFizz : gros plan sur un citron, tube jaune avec de la menthe, puis tube rouge entouré de fraises.',
+              width: 1629,
+              height: 965,
+            },
+            {
+              slug: 'hydrafizz-gamme',
+              title: 'Le geste & la gamme',
+              alt: 'Triptyque HydraFizz : une femme boit un verre, une tablette se dissout dans l’eau, puis les quatre tubes de la gamme apparaissent ensemble.',
+              width: 1629,
+              height: 965,
+            },
+          ],
+        },
+      },
+      {
+        client: 'Mue',
+        request: 'Présenter Mue en vingt secondes et parler de la ménopause sans détour ni ton médical. « Je change, pas mes envies » donne le cap : le corps change, mais ce que les femmes veulent et choisissent ne se résume pas à cette étape de leur vie.',
+        clips: [
+          {
+            slug: 'mue-film',
+            title: 'Mue · Film de campagne',
+            duration: '0:20',
+            format: 'portrait',
+          },
+        ],
+        study: {
+          number: '02',
+          title: 'Complément alimentaire pour femmes ménopausées',
+        },
+      },
+    ],
+    tone: '#dcebe7',
   },
   {
     id: '30',
@@ -1017,6 +1140,7 @@ const featuredProjectIds = [
   '18',
   '12',
   '05',
+  '35',
   '03',
   '19',
   '21',
@@ -1032,6 +1156,9 @@ const projectVisuals = (project: Project) =>
       ...(project.brandStory ? [project.brandStory.poster] : []),
       ...(project.documents?.flatMap((document) => (document.cover ? [document.cover] : [])) || []),
       ...(project.publications?.map((publication) => publication.cover) || []),
+      ...(project.animationGroups?.flatMap(({ clips }) =>
+        clips.map(({ slug }) => `${animationDirectory}/${slug}.webp`),
+      ) || []),
       ...(project.images || []),
     ]),
   )
@@ -1561,6 +1688,87 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   )
 }
 
+function AnimationCard({ clip }: { clip: AnimatedClip }) {
+  const [unavailable, setUnavailable] = useState(false)
+  const source = `${animationDirectory}/${clip.slug}.mp4`
+  const landscape = clip.format === 'landscape'
+  const portrait = clip.format === 'portrait'
+
+  return (
+    <figure className={`m-0 min-w-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)]${landscape ? ' max-w-4xl' : portrait ? ' mx-auto w-full max-w-[19rem]' : ''}`}>
+      <video
+        className="block h-auto w-full bg-[var(--ocean)] object-contain"
+        width={landscape ? 1280 : portrait ? 1080 : 640}
+        height={landscape ? 720 : portrait ? 1920 : 640}
+        controls
+        playsInline
+        loop={clip.format === undefined}
+        preload="none"
+        poster={`${animationDirectory}/${clip.slug}.webp`}
+        src={source}
+        aria-labelledby={`${clip.slug}-title`}
+        tabIndex={0}
+        onError={() => setUnavailable(true)}
+      >
+        Ce navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <figcaption className="grid gap-2 p-4 text-[var(--ink)] sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h4 id={`${clip.slug}-title`} className="m-0 font-[family-name:var(--display)] text-xl font-bold">
+            {clip.title}
+          </h4>
+          <span className="rounded-full bg-[var(--cream)] px-2.5 py-1 text-xs font-semibold tabular-nums">
+            {clip.duration}
+          </span>
+        </div>
+        {unavailable && (
+          <p className="m-0 text-sm" role="status">
+            La lecture ne démarre pas.{' '}
+            <a className="inline-flex min-h-11 items-center underline" href={source}>
+              Ouvrir la vidéo
+            </a>
+          </p>
+        )}
+      </figcaption>
+    </figure>
+  )
+}
+
+function AnimationStudyVisual({ visual }: { visual: AnimationVisual }) {
+  const [unavailable, setUnavailable] = useState(false)
+  const src = `${animationDirectory}/${visual.slug}.webp`
+
+  return (
+    <figure className="m-0 min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--paper)]">
+      {unavailable ? (
+        <p className="m-0 px-4 py-8 text-sm" role="status">Visuel indisponible.</p>
+      ) : (
+        <a
+          className="block rounded-t-2xl"
+          href={src}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Agrandir : ${visual.title} (nouvel onglet)`}
+        >
+          <img
+            className="block h-auto w-full rounded-t-2xl"
+            src={src}
+            width={visual.width}
+            height={visual.height}
+            alt={visual.alt}
+            loading="lazy"
+            decoding="async"
+            onError={() => setUnavailable(true)}
+          />
+        </a>
+      )}
+      <figcaption className="px-4 py-3 text-sm font-semibold text-[var(--ink)]">
+        {visual.title}
+      </figcaption>
+    </figure>
+  )
+}
+
 function ProjectPanel({
   project,
   contextLabel,
@@ -1649,6 +1857,7 @@ function ProjectPanel({
         if (event.key === 'ArrowLeft') setPdfPage((page) => Math.max(0, page - 1))
         return
       }
+      if (event.target instanceof HTMLVideoElement) return
       if (lightbox !== null && project.logoGroups) return
       if (event.key === 'ArrowRight')
         lightbox === null
@@ -1692,7 +1901,7 @@ function ProjectPanel({
         <div className="case-facts">
           <p>
             <small>Client</small>
-            {project.name}
+            {project.animationGroups?.map(({ client }) => client).join(' / ') || project.name}
           </p>
           <p>
             <small>Support</small>
@@ -1731,16 +1940,60 @@ function ProjectPanel({
           </a>
         )}
       </header>
-      <div className="case-brief">
-        <p>
-          <strong>La demande&nbsp;:</strong>{' '}
-          {project.request || <Placeholder>à compléter</Placeholder>}
-        </p>
-        <p>
-          <strong>Ma réponse&nbsp;:</strong>{' '}
-          {project.response || <Placeholder>à compléter</Placeholder>}
-        </p>
-      </div>
+      {!project.animationGroups && (
+        <div className="case-brief">
+          <p>
+            <strong>La demande&nbsp;:</strong>{' '}
+            {project.request || <Placeholder>à compléter</Placeholder>}
+          </p>
+          <p>
+            <strong>Ma réponse&nbsp;:</strong>{' '}
+            {project.response || <Placeholder>à compléter</Placeholder>}
+          </p>
+        </div>
+      )}
+      {project.animationGroups && (
+        <div className="bg-white px-5 pb-16 sm:px-10" data-no-fish>
+          <div className="mx-auto grid max-w-[var(--max)] gap-12">
+            {project.animationGroups.map(({ client, request, clips, study }, index) => (
+              <section
+                key={client}
+                aria-labelledby={`animation-client-${index}`}
+                className="grid gap-5 border-t border-[var(--line)] pt-8"
+              >
+                <header className="grid gap-2">
+                  {study && (
+                    <span className="text-sm font-semibold text-[var(--ocean)]">
+                      Cas d’étude {study.number}
+                    </span>
+                  )}
+                  <h3
+                    id={`animation-client-${index}`}
+                    className="m-0 font-[family-name:var(--display)] text-2xl font-bold text-[var(--ocean)] sm:text-3xl"
+                  >
+                    {study?.title ?? client}
+                  </h3>
+                </header>
+                {request && (
+                  <p className="m-0 max-w-[65ch] text-base leading-relaxed text-[var(--ink)]">
+                    <strong>Projet&nbsp;:</strong> {request}
+                  </p>
+                )}
+                <div className={study && clips.length > 0 ? 'grid items-start gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]' : undefined}>
+                  <div className={clips.length > 1 ? 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : undefined}>
+                    {clips.map((clip) => <AnimationCard key={clip.slug} clip={clip} />)}
+                  </div>
+                  {!!study?.visuals?.length && (
+                    <div className="grid items-start gap-4 sm:grid-cols-2 [&>figure:first-child]:sm:col-span-2">
+                      {study.visuals.map((visual) => <AnimationStudyVisual key={visual.slug} visual={visual} />)}
+                    </div>
+                  )}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
       {project.brandStory && (
         <section className="brand-story" aria-labelledby="brand-story-title" data-no-fish>
           <figure className="brand-story-video">
@@ -1958,6 +2211,7 @@ function ProjectPanel({
         </div>
       ) : (
         !project.websiteCases &&
+        !project.animationGroups &&
         !project.editionGroups &&
         !project.visualGroups &&
         (project.images || (!project.publications && !project.website && !project.documents)) && (
